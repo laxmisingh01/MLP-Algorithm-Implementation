@@ -1,0 +1,14 @@
+{
+  "method_count": 4,
+  "input_rows": 400,
+  "matched_pair_rows": 600,
+  "external_files": [],
+  "pair_key": [
+    "dataset_id",
+    "sample_size",
+    "noise_model",
+    "noise_level"
+  ],
+  "comparison_direction": "delta = algorithm_b - algorithm_a; negative favors B for errors and runtime",
+  "pdf_metrics": "compared only when pdf_metric_definition strings match exactly"
+}

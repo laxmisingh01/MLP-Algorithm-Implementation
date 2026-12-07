@@ -1,0 +1,20 @@
+{
+  "heldout_combo": "eg_c03",
+  "validation_combo": "eg_c05",
+  "training_combos": [
+    "eg_c00",
+    "eg_c01",
+    "eg_c02",
+    "eg_c04"
+  ],
+  "feature_variant": "histogram",
+  "loss": "hybrid",
+  "learning_rate": 0.0003,
+  "batch_size": 32,
+  "selected_epoch": 22,
+  "seed": 20261506,
+  "input_dim": 100,
+  "gamma_pdf": 1.0,
+  "early_stopping_patience": 15,
+  "selection": "nested validation combo, no held-out combo used for tuning"
+}

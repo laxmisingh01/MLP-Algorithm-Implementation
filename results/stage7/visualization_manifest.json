@@ -1,0 +1,26 @@
+{
+  "plots": [
+    "01_pdf_true_vs_estimated",
+    "02_histogram_with_estimated_pdf",
+    "03_training_validation_loss",
+    "04_true_vs_predicted_scatter",
+    "05_parameter_mae_rmse",
+    "06_error_vs_sample_size",
+    "07_error_vs_noise",
+    "08_inference_time",
+    "09_parameter_error_distributions"
+  ],
+  "formats": [
+    "PNG (300 dpi)",
+    "PDF (vector)"
+  ],
+  "tables": [
+    "heldout_predictions.csv",
+    "heldout_summary.csv",
+    "grouped_cv_predictions.csv",
+    "grouped_cv_summary.csv",
+    "boundary_stress_predictions.csv",
+    "boundary_stress_summary.csv"
+  ],
+  "evaluation_scope": "Synthetic data only; held-out Stage 5 test contains one parameter combination"
+}

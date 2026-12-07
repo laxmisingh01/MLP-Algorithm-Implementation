@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "encoding": "UTF-8 CSV",
+  "required_columns": [
+    "dataset_id", "algorithm", "sample_size", "noise_model", "noise_level",
+    "true_w", "true_lambda", "true_alpha", "true_beta",
+    "pred_w", "pred_lambda", "pred_alpha", "pred_beta"
+  ],
+  "optional_columns": [
+    "parameter_combo_id", "realization", "feature_variant", "loss",
+    "w_absolute_error", "lambda_absolute_error", "alpha_absolute_error", "beta_absolute_error",
+    "parameter_mae", "parameter_rmse", "ks_distance", "negative_log_likelihood_per_sample",
+    "pdf_integrated_absolute_error", "pdf_integrated_squared_error", "pdf_metric_definition",
+    "inference_time_ms"
+  ],
+  "units_and_conventions": {
+    "dataset_id": "Stable ID for a specific sample set; must match across algorithms for paired comparisons.",
+    "algorithm": "Method label, for example EM, MoM, or MLP_histogram_parameter.",
+    "sample_size": "Positive integer observations in the sample set.",
+    "noise_model": "Use none for noiseless data; for this project's noisy MLP records use mean_corrected_lognormal.",
+    "noise_level": "Nonnegative numeric noise strength. This project uses lognormal sigma (0, 0.02, 0.05, 0.10).",
+    "true_parameters": "Ground truth for the matching dataset. Required to score estimation accuracy.",
+    "predicted_parameters": "Estimator output in the order w, lambda, alpha, beta. Use the model's stated parameterization.",
+    "inference_time_ms": "Milliseconds per dataset; record whether timing includes preprocessing in the method documentation.",
+    "pdf_metric_definition": "Exact metric domain, integration grid, and density/CDF convention. PDF distances are paired only when these strings match exactly."
+  },
+  "matched_record_key": ["dataset_id", "sample_size", "noise_model", "noise_level"],
+  "error_sign": "predicted - true; absolute errors are computed by the importer.",
+  "pdf_metric_comparison": "Optional metrics are only included when present. IAE/ISE comparison is skipped if pdf_metric_definition differs."
+}

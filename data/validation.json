@@ -1,0 +1,20 @@
+{
+  "pdf_integration_range": [
+    0.0,
+    "infinity"
+  ],
+  "pdf_integrals": [
+    0.9999999999999927,
+    1.0,
+    1.0000000000000004,
+    0.9999999999999971,
+    0.9999999999999936,
+    1.0
+  ],
+  "max_absolute_pdf_integral_error": 7.327471962526033e-15,
+  "mean_empirical_mean": 0.9987832182203935,
+  "mean_theoretical_mean": 1.0,
+  "median_relative_empirical_mean_error": 0.01895173223280755,
+  "max_relative_empirical_mean_error": 0.4189764916721521,
+  "all_parameters_valid_and_normalized": true
+}

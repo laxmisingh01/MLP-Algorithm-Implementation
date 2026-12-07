@@ -1,0 +1,61 @@
+{
+  "seed": 20261206,
+  "device": "cpu",
+  "epochs_max": 200,
+  "patience": 15,
+  "gamma_pdf": 1.0,
+  "learning_rates": [
+    0.001,
+    0.0003
+  ],
+  "batch_sizes": [
+    32,
+    64
+  ],
+  "feature_variants": [
+    "histogram",
+    "histogram_plus_statistics"
+  ],
+  "losses": [
+    "parameter",
+    "hybrid"
+  ],
+  "runs": [
+    {
+      "feature_variant": "histogram",
+      "loss": "parameter",
+      "best_epoch": 13,
+      "epochs_run": 28,
+      "best_validation_loss": 0.25332111120224,
+      "learning_rate": 0.001,
+      "batch_size": 32
+    },
+    {
+      "feature_variant": "histogram",
+      "loss": "hybrid",
+      "best_epoch": 13,
+      "epochs_run": 28,
+      "best_validation_loss": 0.2569555640220642,
+      "learning_rate": 0.001,
+      "batch_size": 32
+    },
+    {
+      "feature_variant": "histogram_plus_statistics",
+      "loss": "parameter",
+      "best_epoch": 12,
+      "epochs_run": 27,
+      "best_validation_loss": 0.48020485043525696,
+      "learning_rate": 0.001,
+      "batch_size": 32
+    },
+    {
+      "feature_variant": "histogram_plus_statistics",
+      "loss": "hybrid",
+      "best_epoch": 12,
+      "epochs_run": 27,
+      "best_validation_loss": 0.4797230064868927,
+      "learning_rate": 0.001,
+      "batch_size": 32
+    }
+  ]
+}

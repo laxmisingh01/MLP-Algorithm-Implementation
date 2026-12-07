@@ -1,0 +1,805 @@
+{
+  "schema_version": 1,
+  "seed": 20261206,
+  "source_dataset": "data\\eg_dataset.npz",
+  "histogram_features": 100,
+  "histogram_representation": {
+    "type": "relative frequencies",
+    "regular_bins": 99,
+    "regular_range": [
+      0.0,
+      20.0
+    ],
+    "last_bin": "intensity >= 20.0",
+    "sum_per_record": "1.0"
+  },
+  "augmented_features": [
+    "mean",
+    "variance",
+    "standard_deviation",
+    "skewness",
+    "excess_kurtosis"
+  ],
+  "split_method": "group by parameter_combo_id before model fitting; deterministic seeded shuffle",
+  "split_group_ids": {
+    "train": [
+      "eg_c05",
+      "eg_c00",
+      "eg_c04",
+      "eg_c03"
+    ],
+    "validation": [
+      "eg_c02"
+    ],
+    "test": [
+      "eg_c01"
+    ]
+  },
+  "split_record_counts": {
+    "train": 100,
+    "validation": 25,
+    "test": 25
+  },
+  "split_group_counts": {
+    "train": 4,
+    "validation": 1,
+    "test": 1
+  },
+  "realized_split_proportions": {
+    "train": 0.6666666666666666,
+    "validation": 0.16666666666666666,
+    "test": 0.16666666666666666
+  },
+  "records": [
+    {
+      "dataset_id": "eg_c00_n100_r00",
+      "parameter_combo_id": "eg_c00",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c00_n100_r01",
+      "parameter_combo_id": "eg_c00",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c00_n100_r02",
+      "parameter_combo_id": "eg_c00",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c00_n100_r03",
+      "parameter_combo_id": "eg_c00",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c00_n100_r04",
+      "parameter_combo_id": "eg_c00",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c00_n500_r00",
+      "parameter_combo_id": "eg_c00",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c00_n500_r01",
+      "parameter_combo_id": "eg_c00",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c00_n500_r02",
+      "parameter_combo_id": "eg_c00",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c00_n500_r03",
+      "parameter_combo_id": "eg_c00",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c00_n500_r04",
+      "parameter_combo_id": "eg_c00",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c00_n1000_r00",
+      "parameter_combo_id": "eg_c00",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c00_n1000_r01",
+      "parameter_combo_id": "eg_c00",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c00_n1000_r02",
+      "parameter_combo_id": "eg_c00",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c00_n1000_r03",
+      "parameter_combo_id": "eg_c00",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c00_n1000_r04",
+      "parameter_combo_id": "eg_c00",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c00_n5000_r00",
+      "parameter_combo_id": "eg_c00",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c00_n5000_r01",
+      "parameter_combo_id": "eg_c00",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c00_n5000_r02",
+      "parameter_combo_id": "eg_c00",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c00_n5000_r03",
+      "parameter_combo_id": "eg_c00",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c00_n5000_r04",
+      "parameter_combo_id": "eg_c00",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c00_n10000_r00",
+      "parameter_combo_id": "eg_c00",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c00_n10000_r01",
+      "parameter_combo_id": "eg_c00",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c00_n10000_r02",
+      "parameter_combo_id": "eg_c00",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c00_n10000_r03",
+      "parameter_combo_id": "eg_c00",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c00_n10000_r04",
+      "parameter_combo_id": "eg_c00",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c01_n100_r00",
+      "parameter_combo_id": "eg_c01",
+      "split": "test"
+    },
+    {
+      "dataset_id": "eg_c01_n100_r01",
+      "parameter_combo_id": "eg_c01",
+      "split": "test"
+    },
+    {
+      "dataset_id": "eg_c01_n100_r02",
+      "parameter_combo_id": "eg_c01",
+      "split": "test"
+    },
+    {
+      "dataset_id": "eg_c01_n100_r03",
+      "parameter_combo_id": "eg_c01",
+      "split": "test"
+    },
+    {
+      "dataset_id": "eg_c01_n100_r04",
+      "parameter_combo_id": "eg_c01",
+      "split": "test"
+    },
+    {
+      "dataset_id": "eg_c01_n500_r00",
+      "parameter_combo_id": "eg_c01",
+      "split": "test"
+    },
+    {
+      "dataset_id": "eg_c01_n500_r01",
+      "parameter_combo_id": "eg_c01",
+      "split": "test"
+    },
+    {
+      "dataset_id": "eg_c01_n500_r02",
+      "parameter_combo_id": "eg_c01",
+      "split": "test"
+    },
+    {
+      "dataset_id": "eg_c01_n500_r03",
+      "parameter_combo_id": "eg_c01",
+      "split": "test"
+    },
+    {
+      "dataset_id": "eg_c01_n500_r04",
+      "parameter_combo_id": "eg_c01",
+      "split": "test"
+    },
+    {
+      "dataset_id": "eg_c01_n1000_r00",
+      "parameter_combo_id": "eg_c01",
+      "split": "test"
+    },
+    {
+      "dataset_id": "eg_c01_n1000_r01",
+      "parameter_combo_id": "eg_c01",
+      "split": "test"
+    },
+    {
+      "dataset_id": "eg_c01_n1000_r02",
+      "parameter_combo_id": "eg_c01",
+      "split": "test"
+    },
+    {
+      "dataset_id": "eg_c01_n1000_r03",
+      "parameter_combo_id": "eg_c01",
+      "split": "test"
+    },
+    {
+      "dataset_id": "eg_c01_n1000_r04",
+      "parameter_combo_id": "eg_c01",
+      "split": "test"
+    },
+    {
+      "dataset_id": "eg_c01_n5000_r00",
+      "parameter_combo_id": "eg_c01",
+      "split": "test"
+    },
+    {
+      "dataset_id": "eg_c01_n5000_r01",
+      "parameter_combo_id": "eg_c01",
+      "split": "test"
+    },
+    {
+      "dataset_id": "eg_c01_n5000_r02",
+      "parameter_combo_id": "eg_c01",
+      "split": "test"
+    },
+    {
+      "dataset_id": "eg_c01_n5000_r03",
+      "parameter_combo_id": "eg_c01",
+      "split": "test"
+    },
+    {
+      "dataset_id": "eg_c01_n5000_r04",
+      "parameter_combo_id": "eg_c01",
+      "split": "test"
+    },
+    {
+      "dataset_id": "eg_c01_n10000_r00",
+      "parameter_combo_id": "eg_c01",
+      "split": "test"
+    },
+    {
+      "dataset_id": "eg_c01_n10000_r01",
+      "parameter_combo_id": "eg_c01",
+      "split": "test"
+    },
+    {
+      "dataset_id": "eg_c01_n10000_r02",
+      "parameter_combo_id": "eg_c01",
+      "split": "test"
+    },
+    {
+      "dataset_id": "eg_c01_n10000_r03",
+      "parameter_combo_id": "eg_c01",
+      "split": "test"
+    },
+    {
+      "dataset_id": "eg_c01_n10000_r04",
+      "parameter_combo_id": "eg_c01",
+      "split": "test"
+    },
+    {
+      "dataset_id": "eg_c02_n100_r00",
+      "parameter_combo_id": "eg_c02",
+      "split": "validation"
+    },
+    {
+      "dataset_id": "eg_c02_n100_r01",
+      "parameter_combo_id": "eg_c02",
+      "split": "validation"
+    },
+    {
+      "dataset_id": "eg_c02_n100_r02",
+      "parameter_combo_id": "eg_c02",
+      "split": "validation"
+    },
+    {
+      "dataset_id": "eg_c02_n100_r03",
+      "parameter_combo_id": "eg_c02",
+      "split": "validation"
+    },
+    {
+      "dataset_id": "eg_c02_n100_r04",
+      "parameter_combo_id": "eg_c02",
+      "split": "validation"
+    },
+    {
+      "dataset_id": "eg_c02_n500_r00",
+      "parameter_combo_id": "eg_c02",
+      "split": "validation"
+    },
+    {
+      "dataset_id": "eg_c02_n500_r01",
+      "parameter_combo_id": "eg_c02",
+      "split": "validation"
+    },
+    {
+      "dataset_id": "eg_c02_n500_r02",
+      "parameter_combo_id": "eg_c02",
+      "split": "validation"
+    },
+    {
+      "dataset_id": "eg_c02_n500_r03",
+      "parameter_combo_id": "eg_c02",
+      "split": "validation"
+    },
+    {
+      "dataset_id": "eg_c02_n500_r04",
+      "parameter_combo_id": "eg_c02",
+      "split": "validation"
+    },
+    {
+      "dataset_id": "eg_c02_n1000_r00",
+      "parameter_combo_id": "eg_c02",
+      "split": "validation"
+    },
+    {
+      "dataset_id": "eg_c02_n1000_r01",
+      "parameter_combo_id": "eg_c02",
+      "split": "validation"
+    },
+    {
+      "dataset_id": "eg_c02_n1000_r02",
+      "parameter_combo_id": "eg_c02",
+      "split": "validation"
+    },
+    {
+      "dataset_id": "eg_c02_n1000_r03",
+      "parameter_combo_id": "eg_c02",
+      "split": "validation"
+    },
+    {
+      "dataset_id": "eg_c02_n1000_r04",
+      "parameter_combo_id": "eg_c02",
+      "split": "validation"
+    },
+    {
+      "dataset_id": "eg_c02_n5000_r00",
+      "parameter_combo_id": "eg_c02",
+      "split": "validation"
+    },
+    {
+      "dataset_id": "eg_c02_n5000_r01",
+      "parameter_combo_id": "eg_c02",
+      "split": "validation"
+    },
+    {
+      "dataset_id": "eg_c02_n5000_r02",
+      "parameter_combo_id": "eg_c02",
+      "split": "validation"
+    },
+    {
+      "dataset_id": "eg_c02_n5000_r03",
+      "parameter_combo_id": "eg_c02",
+      "split": "validation"
+    },
+    {
+      "dataset_id": "eg_c02_n5000_r04",
+      "parameter_combo_id": "eg_c02",
+      "split": "validation"
+    },
+    {
+      "dataset_id": "eg_c02_n10000_r00",
+      "parameter_combo_id": "eg_c02",
+      "split": "validation"
+    },
+    {
+      "dataset_id": "eg_c02_n10000_r01",
+      "parameter_combo_id": "eg_c02",
+      "split": "validation"
+    },
+    {
+      "dataset_id": "eg_c02_n10000_r02",
+      "parameter_combo_id": "eg_c02",
+      "split": "validation"
+    },
+    {
+      "dataset_id": "eg_c02_n10000_r03",
+      "parameter_combo_id": "eg_c02",
+      "split": "validation"
+    },
+    {
+      "dataset_id": "eg_c02_n10000_r04",
+      "parameter_combo_id": "eg_c02",
+      "split": "validation"
+    },
+    {
+      "dataset_id": "eg_c03_n100_r00",
+      "parameter_combo_id": "eg_c03",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c03_n100_r01",
+      "parameter_combo_id": "eg_c03",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c03_n100_r02",
+      "parameter_combo_id": "eg_c03",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c03_n100_r03",
+      "parameter_combo_id": "eg_c03",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c03_n100_r04",
+      "parameter_combo_id": "eg_c03",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c03_n500_r00",
+      "parameter_combo_id": "eg_c03",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c03_n500_r01",
+      "parameter_combo_id": "eg_c03",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c03_n500_r02",
+      "parameter_combo_id": "eg_c03",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c03_n500_r03",
+      "parameter_combo_id": "eg_c03",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c03_n500_r04",
+      "parameter_combo_id": "eg_c03",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c03_n1000_r00",
+      "parameter_combo_id": "eg_c03",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c03_n1000_r01",
+      "parameter_combo_id": "eg_c03",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c03_n1000_r02",
+      "parameter_combo_id": "eg_c03",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c03_n1000_r03",
+      "parameter_combo_id": "eg_c03",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c03_n1000_r04",
+      "parameter_combo_id": "eg_c03",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c03_n5000_r00",
+      "parameter_combo_id": "eg_c03",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c03_n5000_r01",
+      "parameter_combo_id": "eg_c03",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c03_n5000_r02",
+      "parameter_combo_id": "eg_c03",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c03_n5000_r03",
+      "parameter_combo_id": "eg_c03",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c03_n5000_r04",
+      "parameter_combo_id": "eg_c03",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c03_n10000_r00",
+      "parameter_combo_id": "eg_c03",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c03_n10000_r01",
+      "parameter_combo_id": "eg_c03",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c03_n10000_r02",
+      "parameter_combo_id": "eg_c03",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c03_n10000_r03",
+      "parameter_combo_id": "eg_c03",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c03_n10000_r04",
+      "parameter_combo_id": "eg_c03",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c04_n100_r00",
+      "parameter_combo_id": "eg_c04",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c04_n100_r01",
+      "parameter_combo_id": "eg_c04",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c04_n100_r02",
+      "parameter_combo_id": "eg_c04",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c04_n100_r03",
+      "parameter_combo_id": "eg_c04",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c04_n100_r04",
+      "parameter_combo_id": "eg_c04",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c04_n500_r00",
+      "parameter_combo_id": "eg_c04",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c04_n500_r01",
+      "parameter_combo_id": "eg_c04",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c04_n500_r02",
+      "parameter_combo_id": "eg_c04",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c04_n500_r03",
+      "parameter_combo_id": "eg_c04",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c04_n500_r04",
+      "parameter_combo_id": "eg_c04",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c04_n1000_r00",
+      "parameter_combo_id": "eg_c04",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c04_n1000_r01",
+      "parameter_combo_id": "eg_c04",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c04_n1000_r02",
+      "parameter_combo_id": "eg_c04",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c04_n1000_r03",
+      "parameter_combo_id": "eg_c04",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c04_n1000_r04",
+      "parameter_combo_id": "eg_c04",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c04_n5000_r00",
+      "parameter_combo_id": "eg_c04",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c04_n5000_r01",
+      "parameter_combo_id": "eg_c04",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c04_n5000_r02",
+      "parameter_combo_id": "eg_c04",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c04_n5000_r03",
+      "parameter_combo_id": "eg_c04",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c04_n5000_r04",
+      "parameter_combo_id": "eg_c04",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c04_n10000_r00",
+      "parameter_combo_id": "eg_c04",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c04_n10000_r01",
+      "parameter_combo_id": "eg_c04",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c04_n10000_r02",
+      "parameter_combo_id": "eg_c04",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c04_n10000_r03",
+      "parameter_combo_id": "eg_c04",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c04_n10000_r04",
+      "parameter_combo_id": "eg_c04",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c05_n100_r00",
+      "parameter_combo_id": "eg_c05",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c05_n100_r01",
+      "parameter_combo_id": "eg_c05",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c05_n100_r02",
+      "parameter_combo_id": "eg_c05",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c05_n100_r03",
+      "parameter_combo_id": "eg_c05",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c05_n100_r04",
+      "parameter_combo_id": "eg_c05",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c05_n500_r00",
+      "parameter_combo_id": "eg_c05",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c05_n500_r01",
+      "parameter_combo_id": "eg_c05",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c05_n500_r02",
+      "parameter_combo_id": "eg_c05",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c05_n500_r03",
+      "parameter_combo_id": "eg_c05",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c05_n500_r04",
+      "parameter_combo_id": "eg_c05",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c05_n1000_r00",
+      "parameter_combo_id": "eg_c05",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c05_n1000_r01",
+      "parameter_combo_id": "eg_c05",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c05_n1000_r02",
+      "parameter_combo_id": "eg_c05",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c05_n1000_r03",
+      "parameter_combo_id": "eg_c05",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c05_n1000_r04",
+      "parameter_combo_id": "eg_c05",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c05_n5000_r00",
+      "parameter_combo_id": "eg_c05",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c05_n5000_r01",
+      "parameter_combo_id": "eg_c05",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c05_n5000_r02",
+      "parameter_combo_id": "eg_c05",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c05_n5000_r03",
+      "parameter_combo_id": "eg_c05",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c05_n5000_r04",
+      "parameter_combo_id": "eg_c05",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c05_n10000_r00",
+      "parameter_combo_id": "eg_c05",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c05_n10000_r01",
+      "parameter_combo_id": "eg_c05",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c05_n10000_r02",
+      "parameter_combo_id": "eg_c05",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c05_n10000_r03",
+      "parameter_combo_id": "eg_c05",
+      "split": "train"
+    },
+    {
+      "dataset_id": "eg_c05_n10000_r04",
+      "parameter_combo_id": "eg_c05",
+      "split": "train"
+    }
+  ]
+}
