@@ -9,6 +9,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 import numpy as np
+from pypdf import PdfWriter
 
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER, TA_LEFT
@@ -175,9 +176,9 @@ def add_cover(story: list, styles: dict):
     story.extend([Spacer(1, 38*mm), Paragraph("UWOC Channel Parameter Estimation", styles["CoverTitle"]),
         Paragraph("Combined methodology, model results, robustness study, and integration outputs", styles["CoverSubtitle"]),
         Spacer(1, 15*mm), Paragraph("Exponential-Gamma mixture | Constrained MLP | Stages 1-9", styles["CoverMeta"]),
-        Spacer(1, 8*mm), Paragraph("Project results compiled 7 December 2026", styles["CoverMeta"]),
+        Spacer(1, 8*mm), Paragraph("Project results compiled 8 December 2026", styles["CoverMeta"]),
         Spacer(1, 24*mm), Paragraph("Research conclusion", styles["Heading1Custom"]),
-        Paragraph("The constrained MLP pipeline is implemented and reproducible, but the recorded synthetic experiments show substantial parameter-estimation errors on held-out and boundary parameter combinations. No measured UWOC data or external EM/MoM results were available. These results do not establish estimator superiority or real-world validity.", styles["CoverSummary"]),
+        Paragraph("The standalone MLP shows substantial estimation errors on held-out synthetic EG data and underperforms EM on the supplied synthetic bubble-channel traces. An MLP-initialized histogram-MSE refinement improves the histogram fit over EM on all ten supplied synthetic conditions, but this is a hybrid optimizer, not a pure MLP result. The files are not the paper's raw measurements; real-world UWOC superiority is not established.", styles["CoverSummary"]),
         PageBreak()])
 
 
@@ -287,7 +288,9 @@ def build(args):
         Paragraph("Part II. Consolidated figures", styles["BodyTextCustom"]),
         Paragraph("Part III. Aggregate result tables", styles["BodyTextCustom"]),
         Paragraph("Part IV. Detailed per-dataset result tables", styles["BodyTextCustom"]),
-        Paragraph("Part V. MLP export and estimator-comparison interface", styles["BodyTextCustom"]), PageBreak()]
+        Paragraph("Part V. MLP export and estimator-comparison interface", styles["BodyTextCustom"]),
+        Paragraph("Part VI. Synthetic bubble-channel EM and MLP results", styles["BodyTextCustom"]),
+        Paragraph("Part VII. One-page presentation summary", styles["BodyTextCustom"]), PageBreak()]
     story += parse_report(args.report, styles, landscape_w-left-right)
 
     # Append high-resolution figures from Stages 5-7.
@@ -382,7 +385,66 @@ def build(args):
     story += [NextPageTemplate("Portrait"), PageBreak(), Paragraph("Appendix: comparison interface status", styles["Heading1Custom"]),
         Paragraph("The standardized MLP file contains 400 records. The comparison smoke run produced 80 method-condition summaries and 600 matched pairs among four MLP variants. No external EM or MoM result file was available; therefore the pairwise rows in this PDF are MLP-variant comparisons only and do not compare traditional estimators.", styles["BodyTextCustom"]),
         Paragraph("External CSV requirements and command examples are documented in the project integration schema and README. The canonical matching key is dataset_id, sample_size, noise_model, and noise_level. PDF distances are compared only when their metric-definition strings match.", styles["BodyTextCustom"])]
+    # Append the supplied bubble-channel data comparison, distinguishing the
+    # standalone MLP from MLP-initialized histogram-MSE refinement.
+    paper_dir = Path("paper_dataset_mlp")
+    if (paper_dir / "comparison_summary.md").exists():
+        story += [NextPageTemplate("Portrait"), PageBreak(),
+                  Paragraph("Part VI. Synthetic bubble-channel EM and MLP results", styles["TitleCustom"]), Spacer(1, 6)]
+        story += parse_report(paper_dir / "comparison_summary.md", styles, landscape_w-left-right)
+        for rel, caption in [
+            ("three_method_comparison.png", "Figure 14. Fit MSE and R-squared across EM, standalone MLP, and MLP-initialized MSE refinement."),
+            ("eg_fit_overlay.png", "Figure 15. Empirical synthetic irradiance histograms with fitted EM and standalone MLP EG densities.")]:
+            img_path = paper_dir / rel
+            if img_path.exists():
+                story += [NextPageTemplate("Landscape"), PageBreak()]
+                img = Image(str(img_path))
+                max_w, max_h = landscape_w-2*left, landscape_h-2*bottom-18*mm
+                scale = min(max_w/img.imageWidth, max_h/img.imageHeight)
+                img.drawWidth = img.imageWidth*scale; img.drawHeight = img.imageHeight*scale
+                story.extend([img, Spacer(1, 4), Paragraph(escape(caption), styles["FigureCaption"])])
+        metric_rows = csv_rows(paper_dir / "condition_results.csv")
+        refined_rows = {r["dataset"]: r for r in csv_rows(paper_dir / "refinement_results.csv")}
+        combined = []
+        for row in metric_rows:
+            ref = refined_rows[row["dataset"]]
+            combined.append({**row, "refined_mse": ref["mse"], "refined_r_squared": ref["r_squared"],
+                             "refinement_ms": ref["refinement_ms"]})
+        story += [NextPageTemplate("Landscape"), PageBreak()]
+        add_appendix_table(story, "Bubble-channel per-condition goodness of fit", combined,
+            [("water_type","Water"),("bubble_flow_L_min","BL L/min"),("em_mse","EM MSE"),("em_r_squared","EM R²"),
+             ("mlp_mse","MLP MSE"),("mlp_r_squared","MLP R²"),("refined_mse","MLP+refine MSE"),
+             ("refined_r_squared","MLP+refine R²"),("refinement_ms","Refine ms")], styles, body_w,
+            "All methods use identical bins within each condition. MLP-only is under EM; MLP-initialized direct histogram-MSE refinement is a separate hybrid method.")
+        parameter_rows = []
+        for row in metric_rows:
+            for method, prefix in (("EM","em"),("MLP only","mlp")):
+                parameter_rows.append({"water_type":row["water_type"],"bubble_flow_L_min":row["bubble_flow_L_min"],
+                    "method":method, **{p:row[f"{prefix}_{p}"] for p in PARAMS}})
+        for row in combined:
+            ref=refined_rows[row["dataset"]]
+            parameter_rows.append({"water_type":row["water_type"],"bubble_flow_L_min":row["bubble_flow_L_min"],
+                "method":"MLP + MSE refine", **{p:ref[p] for p in PARAMS}})
+        add_appendix_table(story, "Bubble-channel per-condition EG parameter estimates", parameter_rows,
+            [("water_type","Water"),("bubble_flow_L_min","BL L/min"),("method","Estimator"),
+             ("w","w"),("lambda","lambda"),("alpha","alpha"),("beta","beta")], styles, body_w,
+            "The MLP + MSE refine rows follow per-condition nonlinear fitting initialized from the MLP output; they are not raw neural-network predictions.")
     doc.build(story)
+    # Include the paper-style Exponential-Gamma/Exponential-Lognormal figures
+    # and grouped fit table as vector PDF pages in the single combined output.
+    paper_pages = [Path("paper_dataset_mlp/paper_style_water_plots.pdf"),
+                   Path("paper_dataset_mlp/paper_style_fit_table.pdf"),
+                   Path("paper_dataset_mlp/mlp_pipeline_and_metrics_one_page.pdf")]
+    existing_pages = [p for p in paper_pages if p.exists()]
+    if existing_pages:
+        temp_output = args.output.with_name(args.output.stem + "_combined_tmp.pdf")
+        writer = PdfWriter()
+        writer.append(str(args.output))
+        for appendix_pdf in existing_pages:
+            writer.append(str(appendix_pdf))
+        with temp_output.open("wb") as stream:
+            writer.write(stream)
+        temp_output.replace(args.output)
 
 
 def main():

@@ -1,0 +1,23 @@
+{
+  "seed": 20261208,
+  "train_cases": 6000,
+  "validation_cases": 1000,
+  "train_sample_size": 30000,
+  "epochs_max": 220,
+  "mlp_architecture": "100-128-64-32-3; ReLU hidden layers; Adam; supervised on latent logits (w,q) and log(alpha)",
+  "unit_mean_constraint": "q=w*lambda; beta=(1-q)/((1-w)*alpha)",
+  "parameter_prior": {
+    "w": [
+      0.015,
+      0.985
+    ],
+    "q=w*lambda": [
+      0.015,
+      0.985
+    ],
+    "alpha_log_uniform": [
+      0.08,
+      10000
+    ]
+  }
+}

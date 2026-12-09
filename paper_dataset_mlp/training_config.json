@@ -1,0 +1,31 @@
+{
+  "seed": 20261208,
+  "train_cases": 9000,
+  "validation_cases": 1500,
+  "train_sample_size": 30000,
+  "epochs_max": 220,
+  "mlp_architecture": "400-256-128-64-3; ReLU hidden layers; Adam; supervised on latent logits (w,q) and log(alpha)",
+  "unit_mean_constraint": "q=w*lambda; beta=(1-q)/((1-w)*alpha)",
+  "parameter_prior": {
+    "paper_informed_regimes": "near-zero w/high alpha; intermediate w/high alpha; higher w/moderate alpha",
+    "alpha_ranges": {
+      "low_bubble": [
+        500,
+        10000
+      ],
+      "intermediate": [
+        250,
+        8000
+      ],
+      "strong_bubble": [
+        2,
+        12
+      ]
+    },
+    "histogram_bins": 400,
+    "histogram_support": [
+      0,
+      8.0
+    ]
+  }
+}
